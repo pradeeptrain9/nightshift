@@ -94,7 +94,9 @@ async function main() {
 
   log(`night shift start`, { mock: MOCK, repo: args.repo, minutes: args.minutes, state: STATE_DIR });
 
-  while (!stopping && Date.now() < deadline) {
+  let active = true;
+  while (active) {
+    if (stopping || Date.now() >= deadline) { active = false; break; }
     if (queue.stats().total === 0 || queue.stats().pending + queue.stats().leased === 0) {
       // Nothing to do: (re)survey with the Scout.
       const scout = await runScout(queue);
