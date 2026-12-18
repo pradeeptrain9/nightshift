@@ -4,6 +4,8 @@ Two AI agents that take the night shift: they clear your SonarQube backlog while
 work still holds up in the morning. Built with **Tirion** (the fix-writer), run on **Omega**
 (the agent runtime), gated by **SonarQube Cloud** (nothing is kept unless the quality gate is green).
 
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=pradeeptrain9_nightshift&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=pradeeptrain9_nightshift)
+
 > Submission for the WeMakeDevs **Night Shift** hackathon.
 
 ---
@@ -103,7 +105,7 @@ and what **needs you**. Failures and the resume are shown, not hidden.
 - **Agents read SonarQube and act on it** — Scout triages the issue list; Fixer obeys the quality gate.
 - **Crash-safe** — atomic durable queue; `npm test` is the pull-the-plug proof.
 - **6-hour unattended run** — `--minutes 360`; timestamped logs stream to `runs/run-<ISO>.log`.
-- **SonarQube quality gate passes on main** — see `sonar-project.properties` and `.github/workflows/sonar.yml`.
+- **SonarQube quality gate passes on main** — green via SonarCloud Automatic Analysis ([project](https://sonarcloud.io/summary/new_code?id=pradeeptrain9_nightshift)); CI runs the crash-safety tests on every push.
 
 ## Layout
 
