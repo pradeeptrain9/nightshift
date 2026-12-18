@@ -114,8 +114,9 @@ async function main() {
     if (args.once) break;
     log(`idle: queue drained`, queue.stats());
     const wait = Math.min(args.rescan * 60_000, Math.max(0, deadline - Date.now()));
-    for (let waited = 0; waited < wait && !stopping; waited += 1_000) {
-      await sleep(1_000);                              // 1s steps so a signal stops us promptly
+    for (let waited = 0; waited < wait; waited += 1_000) {
+      if (stopping) break;                             // a signal stops us promptly
+      await sleep(1_000);
       if (waited > 0 && waited % 60_000 === 0) log(`heartbeat`, queue.stats());
     }
   }
