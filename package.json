@@ -1,0 +1,19 @@
+{
+  "name": "nightshift",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "shift": "node src/shift.mjs",
+    "report": "node src/report.mjs",
+    "test": "node src/queue.check.mjs && node src/pullplug.check.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0"
+  }
+}

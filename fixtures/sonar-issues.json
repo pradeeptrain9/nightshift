@@ -1,0 +1,65 @@
+{
+  "total": 6,
+  "issues": [
+    {
+      "key": "AY-1001",
+      "rule": "typescript:S1481",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this unused 'tmp' variable.",
+      "component": "demo:src/parse.ts",
+      "line": 42,
+      "effort": "5min"
+    },
+    {
+      "key": "AY-1002",
+      "rule": "typescript:S1116",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this empty statement.",
+      "component": "demo:src/util.ts",
+      "line": 8,
+      "effort": "2min"
+    },
+    {
+      "key": "AY-1003",
+      "rule": "typescript:S3923",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "message": "Remove this conditional structure; both branches are identical.",
+      "component": "demo:src/router.ts",
+      "line": 115,
+      "effort": "10min"
+    },
+    {
+      "key": "AY-1004",
+      "rule": "typescript:S125",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "message": "Remove this commented-out block of code.",
+      "component": "demo:src/legacy.ts",
+      "line": 200,
+      "effort": "3min"
+    },
+    {
+      "key": "AY-2001",
+      "rule": "typescript:S2068",
+      "type": "VULNERABILITY",
+      "severity": "CRITICAL",
+      "message": "Credentials should not be hard-coded.",
+      "component": "demo:src/auth.ts",
+      "line": 17,
+      "effort": "20min"
+    },
+    {
+      "key": "AY-3001",
+      "rule": "typescript:S2259",
+      "type": "BUG",
+      "severity": "BLOCKER",
+      "message": "A 'null' value is dereferenced here.",
+      "component": "demo:src/session.ts",
+      "line": 88,
+      "effort": "15min"
+    }
+  ]
+}
