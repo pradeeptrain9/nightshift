@@ -108,9 +108,18 @@ export const runTirion = tool({
       if (slow > 0) await new Promise((r) => setTimeout(r, slow));
       return { mock: true, applied: true, note: "mock Tirion: pretended to apply the fix" };
     }
+    // Headless Tirion: --prompt runs with no chat window, --format result-json prints one JSON
+    // object (final_text, outcome, session_id, usage) last on stdout, --timeout lets it wrap up
+    // before our hard kill. Set TIRION_ACCESS (e.g. an edit-without-asking level) for truly
+    // unattended overnight runs so a permission prompt never stalls the shift.
+    const timeoutSec = Math.max(30, Math.floor(timeoutMs / 1000) - 15);
+    const args = ["--prompt", instruction, "--format", "result-json", "--timeout", String(timeoutSec)];
+    if (process.env.TIRION_ACCESS) args.push("--access", process.env.TIRION_ACCESS);
     try {
-      const { stdout } = await run("tirion", ["--prompt", instruction], { cwd: repo, timeout: timeoutMs, maxBuffer: 16 * 1024 * 1024 });
-      return { mock: false, applied: true, output: stdout.slice(-4000) };
+      const { stdout } = await run("tirion", args, { cwd: repo, timeout: timeoutMs, maxBuffer: 16 * 1024 * 1024 });
+      let outcome = null, final = null;
+      try { const o = JSON.parse(stdout.trim().split("\n").pop()); outcome = o.outcome; final = o.final_text; } catch { /* non-JSON output: keep raw */ }
+      return { mock: false, applied: true, outcome, output: (final ?? stdout).slice(-4000) };
     } catch (e) {
       // Timeout or non-zero exit: report, let the Fixer roll back and the queue retry.
       return { mock: false, applied: false, error: e.message, output: (e.stdout ?? "").slice(-2000) };
