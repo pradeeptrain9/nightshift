@@ -10,13 +10,9 @@ SonarCloud: https://sonarcloud.io/summary/new_code?id=pradeeptrain9_nightshift (
 ## 0. Prereqs (once)
 
 ```bash
-tirion auth login --setup      # pick a provider + model (Claude plan is fine)
+tirion auth login --setup      # provider anthropic, model claude-sonnet (Build profile)
 ```
-Connect Tirion to SonarQube — inside a `tirion` session in the repo:
-```
-/config vortex
-```
-→ SonarQube Cloud → org **pradeeptrain9** → project **pradeeptrain9_nightshift**.
+SonarQube checking comes from SonarCloud **Automatic Analysis** (on for both projects) plus the crew's own `check_gate` API call — no Vortex. Vortex is plan-gated and off for org `pradeeptrain9`; nothing in the demo needs it.
 
 Check: `tirion doctor` should show the provider warning gone.
 
@@ -24,16 +20,19 @@ Check: `tirion doctor` should show the provider warning gone.
 
 ## The 3-minute video — three shots
 
-### Shot 1 — Tirion builds, SonarQube checks (the "built with Tirion" requirement)
-In the repo, start Tirion and give it a real task:
-```bash
-cd nightshift
-tirion
-```
-Prompt example (genuine small feature):
-> Add a `--format json` flag to `src/report.mjs` that prints the morning report as JSON instead of markdown. Keep the markdown default.
+### Shot 1 — Tirion fixes, SonarQube confirms (the "built with Tirion" requirement)
+Use the `nightshift-demo-target` repo — it holds real SonarQube code smells on purpose.
+- **Before:** SonarCloud issues page on `nightshift-demo-target` showing the seeded smells (unused vars, identical branches, commented-out code, double semicolon).
+- Start Tirion in that repo and give it the real task:
+  ```bash
+  cd ../nightshift-demo-target
+  tirion
+  ```
+  > Fix the SonarQube code smells in this repo. Smallest change each, no behaviour change. Keep npm test green.
+- Film Tirion reading the files, editing, running `npm test` → green.
+- **After:** `git diff` (5 smells gone, minimal edits) and the SonarCloud gate on `nightshift-demo-target` back to clean.
 
-Film the **Vortex** phases on screen: **Guide → Verify → Solve** (SonarQube analyzes the changed files, Tirion fixes what it introduced, re-analyzes). Commit when the gate is green. This is Tirion + SonarQube building the project, on camera.
+This is Tirion (Claude Sonnet) doing the work and SonarQube Cloud checking it, on camera.
 
 ### Shot 2 — the crew works the night shift (unattended, with a log)
 ```bash
